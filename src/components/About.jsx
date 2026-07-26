@@ -86,7 +86,7 @@ const About = () => {
                 </ul>
 
 
-                <p className='mt-10'> My academic interests include machine learning, natural language processing, AI and full stack development. </p>
+                <p className='mt-10'> My academic interests include machine learning, low level systems programming and full stack development. </p>
               </div>
 
 

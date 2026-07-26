@@ -7,6 +7,7 @@ import riscv from "../assets/riscv1.png";
 import travel from "../assets/travel.jpg";
 import saving from "../assets/saving.jpg";
 import akarsh from "../assets/akarshport.png";
+import music from "../assets/music.jpeg";
 
 
 
@@ -19,11 +20,20 @@ export const HERO_CONTENT = `I am a second year Electronic and Information Engin
 
 export const EXPERIENCES = [
   {
+    year: "April 2026 - September 2026",
+    role: "Software Engineering Intern",
+    company: "Qualcomm",
+    description: `
+    Current Software Engineering Intern in the Voice and Music Tools PyLib team at Qualcomm.
+    `,
+    technologies: ["Python", "Perforce"],
+  },
+  {
     year: "July 2025 - September 2025",
     role: "Software Engineering and AI Intern",
     company: "OncoFlow",
     description: `
-    ◦ Built OncoFlow’s early-stage healthcare AI pipeline and app using React (TypeScript) and TailwindCSS. Engineered an Express.js (TypeScript) notification service with Nodemailer, using connection pooling and
+    Built OncoFlow’s early-stage healthcare AI pipeline and app using React (TypeScript) and TailwindCSS. Engineered an Express.js (TypeScript) notification service with Nodemailer, using connection pooling and
     persistent SMTP connections with a 5-minute reuse timeout, cutting email notification latency by 42%. Implemented Redis caching in Docker, reducing repeated LLM chat suggestions queries by 50%+. Contributed to and tested AI prompts by creating a pipeline using Python FastAPI on an AWS EC2
     instance, ensuring that the selected LLM extracted PDF information accurately and offered medical-grade AI guidance based on patient data and preexisting databases.
     `,
@@ -49,6 +59,13 @@ Assisted the team with tasks, including repairing faulty equipment and analysing
   }
 ];
 export const PROJECTS = [
+  {
+    title: "STM32L432KC Polyphonic Music Synthesiser",
+    image: music,
+    description:
+      "Collaborated in a group of 3 to build a real-time 8-voice polyphonic music synthesiser in C++, implementing waveform generation, ADSR envelope processing and audio output at a 22 kHz sample rate. Developed a concurrent FreeRTOS system using queues, mutexes, semaphores and atomic variables to coordinate user input, CAN communication and display updates. Engineered CAN bus communication between connected modules, enabling reliable transmission of notes and configuration messages.",
+    technologies: ["C++"],
+  },
   {
     title: "RISC-V 32I CPU",
     image: riscv,
