@@ -10,7 +10,7 @@ export default function About() {
       <h2 id="about-title">About</h2>
       <div>
         <p className="description about-copy">
-          My interests include low-level systems programming, low latency C++
+          My interests include low-level systems programming, low-latency C++
           and operating systems. I thoroughly enjoy music and also spent a few years teaching guitar.
         </p>
         <dl className="skills">
