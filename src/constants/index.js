@@ -10,7 +10,7 @@ export const EXPERIENCES = [
     year: 'Jul – Sep 2025',
     role: 'Software Engineer and AI Intern',
     company: 'OncoFlow',
-    description: 'Worked on OncoFlow\'s platform and engineered an LLM testing pipeline',
+    description: 'Worked on OncoFlow\'s platform and engineered an LLM testing pipeline.',
     technologies: ['TypeScript', 'React', 'Python', 'FastAPI', 'Express.js', 'AWS EC2', 'Redis', 'Docker'],
   },
 ];
