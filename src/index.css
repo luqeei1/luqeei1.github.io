@@ -54,7 +54,45 @@ a:focus-visible {
 .page {
   --page-gutter: clamp(1.25rem, 4.5vw, 4rem);
   --page-width: 66rem;
+  isolation: isolate;
 }
+
+.page-wave {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 75%, rgb(55 38 102 / 24%), transparent 62%),
+    radial-gradient(ellipse at 94% 30%, rgb(72 40 91 / 18%), transparent 66%);
+}
+
+.page-wave::before,
+.page-wave::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  mask-image: linear-gradient(to bottom, transparent 2%, #000 28%, #000 71%, transparent);
+}
+
+.page-wave::before {
+  background-image: radial-gradient(ellipse 54% 78% at 50% 83%, transparent 40%,
+    rgb(72 41 130 / 24%) 53%, rgb(142 87 205 / 53%) 62%,
+    rgb(91 52 152 / 28%) 72%, transparent 90%);
+}
+
+.page-wave::after {
+  background-image: radial-gradient(ellipse 49% 59% at 50% 86%, transparent 32%,
+    rgb(55 41 115 / 24%) 45%, rgb(99 87 179 / 42%) 55%,
+    rgb(58 44 114 / 19%) 67%, transparent 90%);
+  background-position: 50% 0;
+}
+
+
 
 .masthead,
 .section {
@@ -101,25 +139,8 @@ a:focus-visible {
 }
 
 .intro {
-  position: relative;
-  isolation: isolate;
   padding-block: clamp(3.25rem, 9vw, 7.75rem) clamp(3rem, 7.5vw, 6rem);
   padding-inline: max(var(--page-gutter), calc((100% - var(--page-width)) / 2));
-}
-
-.intro::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 12% 0 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 92% 118% at 74% 124%, transparent 44%,
-      rgb(59 34 108 / 32%) 53%, rgb(112 67 173 / 50%) 60%,
-      rgb(85 59 139 / 36%) 65%, transparent 76%),
-    radial-gradient(ellipse 62% 65% at 100% 60%, rgb(126 76 151 / 36%), transparent 84%),
-    radial-gradient(ellipse 66% 76% at 1% 99%, rgb(58 46 124 / 56%), transparent 82%);
-  mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 72%, transparent);
 }
 
 .intro h1 {
@@ -334,6 +355,16 @@ a:focus-visible {
     scroll-behavior: smooth;
   }
 
+  .page-wave::before {
+    animation: page-wave-drift 11s linear infinite, page-wave-swell 7s ease-in-out infinite;
+  }
+
+  .page-wave::after {
+    animation: page-wave-drift 17s linear infinite, page-wave-swell 10s ease-in-out infinite;
+    animation-delay: -4s, -5s;
+  }
+
+
   .profile-links {
     animation: intro-appear 340ms ease-out both;
   }
@@ -356,6 +387,29 @@ a:focus-visible {
     transform: translateY(-2px);
   }
 }
+
+@keyframes page-wave-drift {
+  from {
+    translate: 0;
+  }
+
+  to {
+    translate: -50%;
+  }
+}
+
+@keyframes page-wave-swell {
+  0%, 100% {
+    transform: translateY(3%) scaleY(0.97);
+    opacity: 0.78;
+  }
+
+  50% {
+    transform: translateY(-7%) scaleY(1.13);
+    opacity: 1;
+  }
+}
+
 
 @keyframes intro-appear {
   from {

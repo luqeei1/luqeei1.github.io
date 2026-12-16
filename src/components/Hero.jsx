@@ -22,7 +22,7 @@ function TypewriterText({ text, count, typing }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({ ref }) {
   const [typed, setTyped] = useState(() =>
     window.matchMedia(reducedMotion).matches ? totalCharacters : 0
   );
@@ -61,7 +61,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="intro" aria-labelledby="name">
+    <section className="intro" ref={ref} aria-labelledby="name">
       <h1 id="name">
         <TypewriterText text={name} count={typed} typing={typed < name.length} />
       </h1>
