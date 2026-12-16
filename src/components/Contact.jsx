@@ -1,29 +1,16 @@
-import React from 'react'
-import { CONTACT } from '../constants'
+import { CONTACT } from '../constants';
 
-
-const Contact = () => {
+export default function Contact() {
   return (
-    <section id='contact'>
-    <div className='border-b border-neutral-900 pb-20'>
-      <h1 className='my-20 text-center text-4xl capitalize underline text-purple-500 decoration-purple-300'>Contact Me</h1>
-
-      <div className='flex flex-col items-center space-y-4 text-lg text-neutral-400'>
-        <p>Email:
-          <a href={`mailto:${CONTACT.email}`} className='text-purple-400 hover:underline ml-2'>
-            {CONTACT.email}
-          </a>
-        </p>
-        <p>Phone:
-          <a href={`tel:${CONTACT.phoneNo}`} className='text-purple-400 hover:underline ml-2'>
-            {CONTACT.phoneNo}
-          </a>
-        </p>
+    <footer className="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div className="contact-body">
+        <div className="contact-links">
+          <a className="email" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <a className="phone" href={`tel:${CONTACT.phoneNo.replaceAll(' ', '')}`}>{CONTACT.phoneNo}</a>
+        </div>
+        <a className="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
-    </div>
-    </section>
-  )
+    </footer>
+  );
 }
-
-
-export default Contact

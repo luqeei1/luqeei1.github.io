@@ -1,64 +1,84 @@
-import { HERO_CONTENT } from "../constants";
-import { motion } from "framer-motion";
-import { Typewriter } from "react-simple-typewriter";
-import akarsh_photo from "../assets/bday.jpeg";
+import { useEffect, useState } from 'react';
+import CV from './CV';
+import { CONTACT } from '../constants';
 
+const name = 'Akarsh Gopalam';
+const description = 'I study Electronic and Information Engineering at Imperial College London. ';
+const totalCharacters = name.length + description.length;
+const reducedMotion = '(prefers-reduced-motion: reduce)';
 
-const Hero = () => {
+function TypewriterText({ text, count, typing }) {
+  if (count >= text.length) return text;
+
   return (
-    <div
-      className="w-full min-h-screen flex items-center justify-center relative"
-      style={{
-        backgroundImage: `url(${akarsh_photo})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      }}
-    >
-      <div className="absolute inset-0 bg-black bg-opacity-60 z-0"></div>
-
-      <div className="relative z-10 px-6 lg:px-16 text-center lg:items-center">
-        <div className="max-w-4xl mx-auto">
-          <motion.h1
-            whileInView={{ opacity: 1, y: 0 }}
-            initial={{ opacity: 0, y: 40 }}
-            transition={{ duration: 0.6 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-bold bg-gradient-to-r from-blue-300 via-purple-500 to-pink-500 bg-clip-text text-transparent drop-shadow-lg"
-          >
-            Akarsh Gopalam
-          </motion.h1>
-          <div className="flex flex-col items-center lg:items-center mt-4">
-            <motion.div
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 40 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-2xl md:text-3xl font-medium text-white mt-6"
-            >
-              <span className="mr-2 text-purple-200">I am a</span>
-              <span
-                className="font-bold drop-shadow-lg bg-gradient-to-r from-blue-300 via-purple-500 to-pink-500 bg-clip-text text-transparent"
-                style={{
-                  borderBottom: "4px solid",
-                  borderImage: "linear-gradient(to right, #93c5fd, #a78bfa, #f472b6) 1",
-                }}
-              >
-                <Typewriter
-                  words={["Student", "Software Engineer", "Tech Enthusiast"]}
-                  loop={true}
-                  cursor
-                  cursorStyle="|"
-                  typeSpeed={70}
-                  deleteSpeed={40}
-                  delaySpeed={2000}
-                />
-              </span>
-            </motion.div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <>
+      <span className="typewriter-accessible">{text}</span>
+      <span aria-hidden="true">
+        {text.slice(0, count)}
+        {typing && <span className="typing-cursor">|</span>}
+        <span className="typing-remainder">{text.slice(count)}</span>
+      </span>
+    </>
   );
-};
+}
 
+export default function Hero() {
+  const [typed, setTyped] = useState(() =>
+    window.matchMedia(reducedMotion).matches ? totalCharacters : 0
+  );
 
-export default Hero;
+  useEffect(() => {
+    const preference = window.matchMedia(reducedMotion);
+    if (preference.matches) return;
+
+    let characters = 0;
+    let timeout;
+
+    function typeNext() {
+      characters += 1;
+      setTyped(characters);
+
+      if (characters < totalCharacters) {
+        const delay = characters < name.length ? 65 : 21;
+        timeout = window.setTimeout(typeNext, characters === name.length ? 180 : delay);
+      }
+    }
+
+    function finishIfReduced(event) {
+      if (event.matches) {
+        window.clearTimeout(timeout);
+        setTyped(totalCharacters);
+      }
+    }
+
+    timeout = window.setTimeout(typeNext, 120);
+    preference.addEventListener('change', finishIfReduced);
+
+    return () => {
+      window.clearTimeout(timeout);
+      preference.removeEventListener('change', finishIfReduced);
+    };
+  }, []);
+
+  return (
+    <section className="intro" aria-labelledby="name">
+      <h1 id="name">
+        <TypewriterText text={name} count={typed} typing={typed < name.length} />
+      </h1>
+      <div className="intro-body">
+        <p className="intro-copy">
+          <TypewriterText
+            text={description}
+            count={Math.max(0, typed - name.length)}
+            typing={typed >= name.length && typed < totalCharacters}
+          />
+        </p>
+        <ul className="profile-links" aria-label="Profiles and CV">
+          <li><a href={CONTACT.github}>GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href={CONTACT.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><CV /></li>
+        </ul>
+      </div>
+    </section>
+  );
+}
