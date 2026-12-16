@@ -330,6 +330,10 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   .profile-links {
     animation: intro-appear 340ms ease-out both;
   }
